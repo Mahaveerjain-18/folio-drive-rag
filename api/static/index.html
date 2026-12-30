@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Folio · Document Q&A</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="icon" href="/static/folio.svg" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <div id="scrim"></div>
+    <aside>
+      <div class="brand">
+        <img src="/static/folio.svg" alt="" width="35" />Folio<button
+          id="hide"
+          title="Hide sidebar"
+          aria-label="Hide sidebar"
+          data-icon="panel-left"
+        ></button>
+      </div>
+      <button id="new">
+        <i data-icon="square-pen"></i>New chat<kbd>⌘ K</kbd>
+      </button>
+      <section id="library">
+        <div class="row">
+          <h2>Sources <span id="count"></span></h2>
+          <button id="all">Select all</button>
+        </div>
+        <div id="files"></div>
+        <button id="add"><i data-icon="plus"></i>Add documents</button>
+        <input hidden type="file" multiple accept=".pdf,.txt" id="file" />
+      </section>
+      <footer>
+        <button id="drive">
+          <svg width="21" height="20" viewBox="0 0 30 26" aria-hidden="true">
+            <path fill="#0f9d58" d="M10 0h10L5 26 0 17z" />
+            <path fill="#fabb05" d="M10 0h10l10 17H20z" />
+            <path fill="#4285f4" d="M5 26 0 17h30l-5 9z" />
+            <path fill="#1967d2" d="M5 26 0 17h10z" />
+            <path fill="#ea4335" d="M15 8.6 10 0h10z" />
+            <path fill="#174ea6" d="M20 17h10l-5 9z" /></svg
+          ><span>Google Drive<small id="connection">Set up sync</small></span
+          ><i data-icon="refresh-cw"></i>
+        </button>
+        <button id="help">
+          <i data-icon="circle-help"></i>Help & settings
+        </button>
+      </footer>
+    </aside>
+    <main>
+      <header>
+        <button
+          id="show"
+          title="Show sidebar"
+          aria-label="Show sidebar"
+          data-icon="panel-left"
+        ></button>
+        <span id="title">New chat</span
+        ><button id="model">
+          <span class="dot"></span><span id="modelName">Local model</span
+          ><i data-icon="chevron-down"></i>
+        </button>
+      </header>
+      <div id="thread" aria-live="polite"></div>
+      <div id="home">
+        <section id="intro">
+          <img src="/static/research.svg" alt="" width="204" height="144" />
+          <h1>Ask your documents</h1>
+          <p id="hint">
+            Get answers with citations from your selected sources.
+          </p>
+        </section>
+        <form>
+          <textarea
+            id="question"
+            rows="2"
+            placeholder="Ask a question about your documents…"
+            aria-label="Question"
+            maxlength="1500"
+            required
+          ></textarea>
+          <div class="row">
+            <button type="button" id="scope">
+              <i data-icon="layers"></i><span id="scopeText">All sources</span
+              ><i data-icon="chevron-down"></i>
+            </button>
+            <button
+              type="submit"
+              aria-label="Send question"
+              id="send"
+              data-icon="arrow-up"
+            ></button>
+          </div>
+        </form>
+        <section id="examples"></section>
+      </div>
+      <div id="note">Folio can make mistakes. Check the cited sources.</div>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Close" data-icon="x"></button>
+      <div id="content"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

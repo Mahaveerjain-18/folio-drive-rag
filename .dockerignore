@@ -1,0 +1,11 @@
+.git
+.env
+*.json
+*.pem
+*.key
+data
+.venv
+__pycache__
+**/__pycache__
+.pytest_cache
+.ruff_cache

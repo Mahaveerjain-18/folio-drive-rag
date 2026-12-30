@@ -1,0 +1,5 @@
+Security guidelines
+
+Report any suspected security incident to security@example.com within one hour of discovery. Include the time, affected devices and a brief description. Never include passwords or sensitive customer data in a report.
+
+All staff must use multi-factor authentication for company accounts. Complete compliance training within 14 days of joining and renew it annually.

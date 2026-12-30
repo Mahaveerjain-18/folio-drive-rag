@@ -1,0 +1,18 @@
+[project]
+name = "folio-drive"
+version = "1.0.0"
+description = "Local question answering over a Google Drive folder"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1",
+  "google-auth[requests]>=2.38,<3", "faiss-cpu>=1.10,<2",
+  "numpy>=1.26,<3", "pypdf>=5,<8", "python-dotenv>=1,<2",
+  "python-multipart>=0.0.20,<1"
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 100
